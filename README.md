@@ -15,12 +15,12 @@ A motivação para desenvolver esse software são os milhares de restaurantes mo
 
 ### Passo a passo
 1. **Configure o banco de dados:** abra o arquivo `bd_restaurante.sql` no MySQL Workbench (ou terminal MySQL) e execute o script para criar o banco `bd_restaurante`.
-2. **Baixe o executável:** acesse a aba **Releases** deste repositório e baixe o arquivo `Prj_Restaurante MVC DAO.jar`.
+2. **Baixe o executável:** acesse a aba **Releases** deste repositório e baixe o arquivo `PratoFacil.jar`.
 3. **Configure as credenciais:** na mesma pasta onde salvou o `.jar`, copie o arquivo `config.properties.example` e renomeie a cópia para `config.properties`.
 4. **Edite a conexão:** abra o `config.properties` e substitua `sua_senha_aqui` em `db.password` pela senha do seu MySQL (ajuste também `db.url` e `db.user`, se necessário).
-5. **Execute o sistema:** dê um duplo clique em `Prj_Restaurante MVC DAO.jar` ou rode no terminal:
+5. **Execute o sistema:** dê um duplo clique em `PratoFacil.jar` ou rode no terminal:
    ```bash
-   java -jar "Prj_Restaurante MVC DAO.jar"
+   java -jar "PratoFacil.jar"
 
 # Instruções de uso
 
