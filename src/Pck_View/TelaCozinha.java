@@ -123,11 +123,18 @@ public class TelaCozinha extends JFrame {
         try {
             String id_pedido = txtPedidoCozinha.getText();
             controlPedido.atualizarStatus(id_pedido, "Pronto");
+            limparCampos();
             JOptionPane.showMessageDialog(null, "Status alterado com sucesso!");
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao alterar status: " + erro.getMessage());
         }
+    }
+
+    private void limparCampos(){
+
+        txtPedidoCozinha.setText("");
+
     }
 
 }

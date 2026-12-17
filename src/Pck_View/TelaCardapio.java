@@ -134,6 +134,7 @@ public class TelaCardapio extends JFrame {
             String nome = txtNome.getText();
             String preco = txtPreco.getText();
             control.salvar(nome, preco);
+            limparCampos();
             JOptionPane.showMessageDialog(null, "Produto adicionado com sucesso!");
             carregarTabela();
         } catch(SQLException erro){
@@ -147,6 +148,7 @@ public class TelaCardapio extends JFrame {
             String nome = txtNome.getText();
             String preco = txtPreco.getText();
             control.atualizar(id, nome, preco);
+            limparCampos();
             JOptionPane.showMessageDialog(null, "Produto alterado com sucesso!");
             carregarTabela();
         } catch(Exception erro){
@@ -158,6 +160,7 @@ public class TelaCardapio extends JFrame {
         try {
             String id_produto = txtIdProdCardapio.getText();
             control.excluir(id_produto);
+            limparCampos();
             JOptionPane.showMessageDialog(null, "Produto removido com sucesso!");
             carregarTabela();
         } catch(Exception erro){
@@ -185,6 +188,14 @@ public class TelaCardapio extends JFrame {
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, erro.getMessage());
         }
+    }
+
+    private void limparCampos(){
+
+        txtIdProdCardapio.setText("");
+        txtNome.setText("");
+        txtPreco.setText("");
+
     }
 
 }

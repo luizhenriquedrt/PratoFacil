@@ -186,6 +186,7 @@ public class TelaFuncionarios extends JFrame {
             String salario = txtSalario.getText();
             control.salvar(cargo, nome, sobrenome, endereco, telefone, salario);
             JOptionPane.showMessageDialog(null, "Funcionário adicionado com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(SQLException erro){
             JOptionPane.showMessageDialog(null, "Erro ao adicionar o funcionário: " + erro.getMessage());
@@ -197,6 +198,7 @@ public class TelaFuncionarios extends JFrame {
             String id_funcionario = txtCodFuncionario.getText();
             control.excluir(id_funcionario);
             JOptionPane.showMessageDialog(null, "Funcionario removido com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao remover o funcionario: " + erro.getMessage());
@@ -214,6 +216,7 @@ public class TelaFuncionarios extends JFrame {
             String salario = txtSalario.getText();
             control.atualizar(id_funcionario, cargo, nome, sobrenome, endereco, telefone, salario);
             JOptionPane.showMessageDialog(null, "Funcionario alterado com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao alterar o funcionário: " + erro.getMessage());
@@ -245,6 +248,18 @@ public class TelaFuncionarios extends JFrame {
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, erro.getMessage());
         }
+    }
+
+    private void limparCampos(){
+
+        txtCodFuncionario.setText("");
+        txtCargo.setText("");
+        txtNome.setText("");
+        txtSobrenome.setText("");
+        txtEndereco.setText("");
+        txtTelefone.setText("");
+        txtSalario.setText("");
+
     }
 
     private String valorSeguro(Object valor){

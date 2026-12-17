@@ -149,6 +149,7 @@ public class TelaCargos extends JFrame {
             String senha = new String(txtSenhaCargo.getPassword());
             control.inserir(cargo, login, senha);
             JOptionPane.showMessageDialog(null, "Cargo adicionado com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(SQLException erro){
             JOptionPane.showMessageDialog(null, "Erro ao adicionar o cargo: " + erro.getMessage());
@@ -159,6 +160,7 @@ public class TelaCargos extends JFrame {
         try {
             int id_cargo = Integer.parseInt(txtIdCargo.getText());
             control.excluir(id_cargo);
+            limparCampos();
             JOptionPane.showMessageDialog(null, "Cargo removido com sucesso!");
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao remover o cargo: " + erro.getMessage());
@@ -172,6 +174,8 @@ public class TelaCargos extends JFrame {
             String login = txtLoginCargo.getText();
             String senha = new String(txtSenhaCargo.getPassword());
             control.alterar(codigo, cargo, login, senha);
+            limparCampos();
+            JOptionPane.showMessageDialog(null, "Cargo alterado com sucesso!");
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao alterar o cargo: " + erro.getMessage());
@@ -200,5 +204,14 @@ public class TelaCargos extends JFrame {
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, erro.getMessage());
         }
+    }
+
+    private void limparCampos(){
+
+        txtIdCargo.setText("");
+        txtCargo.setText("");
+        txtLoginCargo.setText("");
+        txtSenhaCargo.setText("");
+
     }
 }

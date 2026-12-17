@@ -148,6 +148,7 @@ public class TelaReceitas extends JFrame {
             String id_prod_cardapio = retornarIdProdCardapio();
             control.salvar(qtd_necessaria, id_produto, id_prod_cardapio);
             JOptionPane.showMessageDialog(null, "Ingrediente adicionado com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao adicionar o ingrediente: " + erro.getMessage());
@@ -159,6 +160,7 @@ public class TelaReceitas extends JFrame {
             String id_ingrediente = txtIdIngrediente.getText();
             control.excluir(id_ingrediente);
             JOptionPane.showMessageDialog(null, "Ingrediente removido com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao remover o ingrediente!: " + erro.getMessage());
@@ -170,23 +172,10 @@ public class TelaReceitas extends JFrame {
             String id_ingrediente = retornarIdProdCardapio();
             control.excluirPorCardapio(id_ingrediente);
             JOptionPane.showMessageDialog(null, "Ingrediente removido com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao remover o ingrediente!: " + erro.getMessage());
-        }
-    }
-
-    private void alterar(){
-        try {
-            String id_ingrediente = txtIdIngrediente.getText();
-            String qtd_necessaria = txtQtdNecessaria.getText();
-            String id_produto = retornarIdProduto();
-            String id_prod_cardapio = retornarIdProdCardapio();
-            control.atualizar(id_ingrediente, qtd_necessaria, id_produto, id_prod_cardapio);
-            JOptionPane.showMessageDialog(null, "Ingrediente alterado com sucesso!");
-            carregarTabela();
-        } catch(Exception erro){
-            JOptionPane.showMessageDialog(null, "Erro ao alterar o ingrediente: " + erro.getMessage());
         }
     }
 
@@ -262,5 +251,12 @@ public class TelaReceitas extends JFrame {
             erro.printStackTrace();
             return null;
         }
+    }
+
+    private void limparCampos(){
+
+        txtIdIngrediente.setText("");
+        txtQtdNecessaria.setText("");
+
     }
 }

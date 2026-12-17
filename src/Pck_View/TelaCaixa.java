@@ -261,7 +261,4 @@ public class TelaCaixa extends JFrame {
         }
     }
 
-
-
-
 }

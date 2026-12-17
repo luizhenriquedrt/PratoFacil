@@ -139,6 +139,7 @@ public class TelaEstoque extends JFrame {
             String quantidade = txtQuantidade.getText();
             control.salvar(nome, categoria, quantidade);
             JOptionPane.showMessageDialog(null, "Produto adicionado com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao adicionar o produto: " + erro.getMessage());
@@ -150,6 +151,7 @@ public class TelaEstoque extends JFrame {
             String id_produto = txtIdProduto.getText();
             control.excluir(id_produto);
             JOptionPane.showMessageDialog(null, "Produto removido com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao remover o produto: " + erro.getMessage());
@@ -164,6 +166,7 @@ public class TelaEstoque extends JFrame {
             String quantidade = txtQuantidade.getText();
             control.atualizar(id, nome, categoria, quantidade);
             JOptionPane.showMessageDialog(null, "Produto alterado com sucesso!");
+            limparCampos();
             carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao alterar o produto: " + erro.getMessage());
@@ -191,6 +194,15 @@ public class TelaEstoque extends JFrame {
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, erro.getMessage());
         }
+    }
+
+    private void limparCampos(){
+
+        txtIdProduto.setText("");
+        txtNome.setText("");
+        txtCategoria.setText("");
+        txtQuantidade.setText("");
+
     }
 
 }
