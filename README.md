@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Telas%20PratoFacil//PratoFacil%20Logo.png" alt="Logo Prato Facil" width="300">
+</p>
+
 # PratoFacil - Sistema de Gestão para Restaurantes
 
 ## Descrição
