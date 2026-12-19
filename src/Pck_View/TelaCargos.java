@@ -28,6 +28,10 @@ public class TelaCargos extends JFrame {
     private JButton btnRemover = new JButton("Remover");
     private JButton btnConsultar = new JButton("Consultar");
 
+    private String[] opcoesCargo = {"Caixa", "Cozinha"};
+    private DefaultComboBoxModel<String> modelCargo = new DefaultComboBoxModel<>();
+    private JComboBox<String> comboCargo = new JComboBox<>(opcoesCargo);
+
     DefaultTableModel modelo = new DefaultTableModel();
     JTable tabela = new JTable(modelo);
 
@@ -67,9 +71,9 @@ public class TelaCargos extends JFrame {
         lblCargo.setFont(fonteLabel);
         add(lblCargo);
 
-        txtCargo.setBounds(220, 75, 420, 25);
-        txtCargo.setFont(fontePadrao);
-        add(txtCargo);
+        comboCargo.setBounds(220, 75, 420, 25);
+        comboCargo.setFont(fontePadrao);
+        add(comboCargo);
 
         JLabel lblLoginCargo = new JLabel("Login Cargo");
         lblLoginCargo.setBounds(50, 105, 150, 25);
@@ -144,7 +148,7 @@ public class TelaCargos extends JFrame {
 
     private void inserirCargo(){
         try {
-            String cargo = txtCargo.getText();
+            String cargo = comboCargo.getSelectedItem().toString();
             String login = txtLoginCargo.getText();
             String senha = new String(txtSenhaCargo.getPassword());
             control.inserir(cargo, login, senha);
@@ -162,6 +166,7 @@ public class TelaCargos extends JFrame {
             control.excluir(id_cargo);
             limparCampos();
             JOptionPane.showMessageDialog(null, "Cargo removido com sucesso!");
+            carregarTabela();
         } catch(Exception erro){
             JOptionPane.showMessageDialog(null, "Erro ao remover o cargo: " + erro.getMessage());
         }
@@ -169,7 +174,7 @@ public class TelaCargos extends JFrame {
 
     private void alterarCargo(){
         try {
-            String codigo = txtIdCargo.getText();
+            String codigo = comboCargo.getSelectedItem().toString();
             String cargo = txtCargo.getText();
             String login = txtLoginCargo.getText();
             String senha = new String(txtSenhaCargo.getPassword());
