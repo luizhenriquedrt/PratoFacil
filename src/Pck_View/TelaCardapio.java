@@ -2,16 +2,11 @@ package Pck_View;
 
 import PckControl.ControlCardapio;
 import Pck_Model.ModelCardapio;
-import Pck_Model.ModelCargo;
-import Pck_Model.ModelEstoque;
 
-import javax.naming.ldap.Control;
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -33,11 +28,12 @@ public class TelaCardapio extends JFrame {
     private Font fontePadrao = new Font("Arial", Font.BOLD, 18);
 
     public TelaCardapio(){
-        setTitle("Tela Cardapio - PratoFácil");
+        setTitle("Tela Cardapio - PratoFácil ");
         setSize(700, 700);
         setLayout(null);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setIconImage(new ImageIcon("logo/PratoFacil Logo.png").getImage());
 
         criarCampos();
         criarTabela();

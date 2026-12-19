@@ -2,18 +2,14 @@ package Pck_View;
 
 import PckControl.*;
 import Pck_Model.ModelCardapio;
-import Pck_Model.ModelCargo;
 import Pck_Model.ModelPedido;
 import Pck_Model.ModelTabelaPedido;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.List;
 
 public class TelaCaixa extends JFrame {
 
@@ -46,6 +42,7 @@ public class TelaCaixa extends JFrame {
         setLayout(null);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setIconImage(new ImageIcon("logo/PratoFacil Logo.png").getImage());
 
         criarCampos();
         carregarCardapio();

@@ -4,7 +4,7 @@ import PckControl.ControlCargo;
 import Pck_View.TelaLogin;
 import Pck_View.TelaPrimeiroGerente;
 
-import java.sql.SQLException;
+import com.formdev.flatlaf.intellijthemes.FlatArcDarkOrangeIJTheme;
 
 public class Main {
 
@@ -12,8 +12,10 @@ public class Main {
 
         ControlCargo oCargo = new ControlCargo();
         if(oCargo.validarGerente()){
+            FlatArcDarkOrangeIJTheme.setup();
             new TelaLogin().setVisible(true);
         } else {
+            FlatArcDarkOrangeIJTheme.setup();
             new TelaPrimeiroGerente().setVisible(true);
         }
 

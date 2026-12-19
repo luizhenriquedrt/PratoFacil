@@ -2,12 +2,9 @@ package Pck_View;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-import javax.swing.JTextField;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.sql.SQLException;
 
 public class TelaGerente extends JFrame {
 
@@ -26,6 +23,7 @@ public class TelaGerente extends JFrame {
         setLayout(null);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setIconImage(new ImageIcon("logo/PratoFacil Logo.png").getImage());
 
         criarCampos();
         eventos();

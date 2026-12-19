@@ -1,21 +1,11 @@
 package Pck_View;
 
-import PckControl.ControlCargo;
 import PckControl.ControlFuncionario;
-import Pck_Model.ModelCargo;
 import Pck_Model.ModelFuncionario;
-
-import javax.naming.ldap.Control;
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -48,6 +38,7 @@ public class TelaFuncionarios extends JFrame {
         setLayout(null);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setIconImage(new ImageIcon("logo/PratoFacil Logo.png").getImage());
 
         criarCampos();
         criarTabela();

@@ -1,17 +1,11 @@
 package Pck_View;
 
 import PckControl.ControlEstoque;
-import Pck_Model.ModelCargo;
 import Pck_Model.ModelEstoque;
-
-import javax.naming.ldap.Control;
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class TelaEstoque extends JFrame {
@@ -39,6 +33,7 @@ public class TelaEstoque extends JFrame {
         setLayout(null);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setIconImage(new ImageIcon("logo/PratoFacil Logo.png").getImage());
 
         criarCampos();
         criarTabela();

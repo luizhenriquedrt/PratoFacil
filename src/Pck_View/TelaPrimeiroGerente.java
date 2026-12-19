@@ -1,17 +1,16 @@
 package Pck_View;
 
 import PckControl.ControlCargo;
-import Pck_Model.ModelCargo;
 
 import javax.swing.*;
 import java.awt.Font;
-import java.sql.SQLException;
 
 public class TelaPrimeiroGerente extends JFrame {
 
     private JButton btnCriarContaPG = new JButton("CRIAR CONTA");
     private JTextField txtLoginPG = new JTextField();
     private JPasswordField txtSenhaPG = new JPasswordField();
+    private JTextField txtNomeRestaurante = new JTextField();
 
     private Font fontePadrao = new Font("Arial", Font.BOLD, 18);
 
@@ -45,7 +44,16 @@ public class TelaPrimeiroGerente extends JFrame {
         txtSenhaPG.setFont(fontePadrao);
         add(txtSenhaPG);
 
-        btnCriarContaPG.setBounds(150, 250, 300, 40);
+        JLabel lblNomeRestaurante = new JLabel("RESTAURANTE");
+        lblNomeRestaurante.setBounds(150, 250, 150, 50);
+        lblNomeRestaurante.setFont(fontePadrao);
+        add(lblNomeRestaurante);
+
+        txtNomeRestaurante.setBounds(300, 250, 225,50);
+        txtNomeRestaurante.setFont(fontePadrao);
+        add(txtNomeRestaurante);
+
+        btnCriarContaPG.setBounds(150, 325, 300, 40);
         btnCriarContaPG.setFont(fontePadrao);
         add(btnCriarContaPG);
     }
@@ -65,7 +73,6 @@ public class TelaPrimeiroGerente extends JFrame {
             JOptionPane.showMessageDialog(null, "Erro ao criar um novo gerente: " + erro.getMessage());
         }
     }
-
 
 
 }
